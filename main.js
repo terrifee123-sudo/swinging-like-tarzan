@@ -24,6 +24,9 @@ const views = {
   miss: { x: 17.5, lo: -.06, hi: 1.08, ticks: [0, .5, 1], lines: [.65], band: S.recovery,
     style: [['#5f9a4b', []], ['#c0504d', []]] }
 };
+views.simrun = { ...views.trial, x: 14.87 };
+views.simmiss = { ...views.miss, x: S.simmiss.t.at(-1), band: S.simmiss.band };
+views.hands = { x: 17.52, lo: -.06, hi: 1.75, ticks: [0, 1], lines: [1], unit: '×', style: [['#2f62ae', []], ['#c0504d', []]] };
 document.querySelectorAll('[data-live]').forEach(fig => {
   const key = fig.dataset.live, V = views[key], D = S[key];
   const v = fig.querySelector('video'), c = fig.querySelector('canvas'), g = c.getContext('2d');
@@ -41,13 +44,13 @@ document.querySelectorAll('[data-live]').forEach(fig => {
     g.clearRect(0, 0, w, h);
     if (V.band) { g.fillStyle = '#f6dedb'; g.fillRect(px(V.band[0]), T, px(V.band[1]) - px(V.band[0]), h - T - B); }
     g.font = '13px "Helvetica Neue",Arial,sans-serif'; g.fillStyle = '#59616d'; g.textBaseline = 'middle'; g.textAlign = 'right';
-    V.ticks.forEach(y => g.fillText(String(y).replace('-', '−'), L - 8, py(y)));
+    V.ticks.forEach(y => g.fillText(String(y).replace('-', '−') + (V.unit || ''), L - 8, py(y)));
     g.textAlign = 'center'; for (let s = 0; s < V.x; s += w < 500 ? 5 : 2) g.fillText(s + ' s', px(s) + (s ? 0 : 6), h - 9);
     g.strokeStyle = '#6b7280'; g.lineWidth = 1; g.setLineDash([5, 4]);
     V.lines.forEach(y => { g.beginPath(); g.moveTo(L, py(y)); g.lineTo(w - R, py(y)); g.stroke(); });
     g.setLineDash([]); curves(.22, V.x); curves(1, t);
     g.strokeStyle = '#22272e'; g.lineWidth = 2; g.beginPath(); g.moveTo(px(t), T); g.lineTo(px(t), h - B); g.stroke();
-    if (count) count.textContent = S.contacts.filter(x => x <= t).length + ' / 7';
+    if (count) count.textContent = (D.contacts || S.contacts).filter(x => x <= t).length + ' / 7';
     if (policy) { const r = t >= V.band[0] && t < V.band[1]; policy.textContent = r ? 'Re-grasp policy' : 'Forward policy'; policy.parentNode.classList.toggle('alert', r); }
     c.setAttribute('aria-valuenow', t.toFixed(1));
   }
