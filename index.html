@@ -9,167 +9,192 @@
 <meta property="og:title" content="Swinging Like Tarzan">
 <meta property="og:description" content="Learning Coordinated Continuous Bar-Skipping Brachiation for Humanoids">
 <meta property="og:image" content="media/teaser.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322272e'/%3E%3Cpath d='M5 9h22M10 9v5a6 6 0 0 0 12 0V9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181c'/%3E%3Cpath d='M5 9h22M10 9v5a6 6 0 0 0 12 0V9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="top">
   <video class="hero-video" data-auto muted loop playsinline preload="auto" poster="media/hero.jpg" src="media/hero.mp4" aria-label="A humanoid robot swinging along monkey bars"></video>
-  <nav class="hero-nav" aria-label="Project links"><a href="#video">Video</a><a href="#motion">Data</a><button class="solid soon" type="button" aria-describedby="code-note"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Code <small>coming soon</small></button></nav>
   <div class="hero-text">
     <h1>Swinging Like Tarzan</h1>
     <p>Learning Coordinated Continuous <span class="nb">Bar-Skipping</span> Brachiation for Humanoids</p>
   </div>
   <button class="motion" type="button" aria-pressed="false">Pause background</button>
 </header>
+<nav class="nav" aria-label="On this page">
+  <a class="home" href="#top">Swinging Like Tarzan</a>
+  <div class="links"><a href="#crossing">Crossing</a><a href="#motion">Motion data</a><a href="#gaps">Unknown gaps</a><a href="#second">Second robot</a><a href="#swing-up">Swing-up</a><a href="#hands">Hands</a></div>
+  <button class="navcode soon" type="button" aria-describedby="code-note"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Code <small>coming soon</small></button>
+</nav>
 
 <main>
 <section class="intro" id="paper">
-  <div class="authors">Anonymous authors<small>Paper under review</small></div>
-  <div class="pills"><span>Paper (coming soon)</span><span>arXiv (coming soon)</span><a href="#video">Video</a><button class="codebtn soon" type="button" aria-describedby="code-note"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Code <small>coming soon</small></button></div>
-  <video id="video" class="film" controls playsinline preload="none" poster="media/teaser.webp" src="media/full.mp4"></video>
-  <p class="cap">Narrated overview, 2 min 33 s, with sound and English subtitles.</p>
+  <div class="intro-text">
+    <p class="big">A Unitree G1 crosses monkey bars by swinging its rear hand past the front one, using proprioception alone. The paper explains how. This page shows the runs, the data, and what we tried next.</p>
+    <div class="meta"><div class="authors">Anonymous authors<small>Paper under review</small></div><div class="pills"><span>Paper (coming soon)</span><span>arXiv (coming soon)</span></div></div>
+  </div>
+  <figure><video id="video" class="film" controls playsinline preload="none" poster="media/teaser.webp" src="media/full.mp4"></video>
+  <figcaption>Narrated overview, 2 min 33 s, with sound and English subtitles.</figcaption></figure>
 </section>
 
-<section class="wide" id="contents">
-  <p class="lead">A Unitree G1 crosses monkey bars by swinging its rear hand past the front one, using only its own joint sensors. The paper explains how. This page holds what did not fit in it.</p>
-  <nav class="toc" aria-label="On this page">
-    <a href="#hardware"><b>Hardware</b>Uncut runs with the signals recorded on the robot</a>
-    <a href="#simulation"><b>Simulation</b>Full traversals, a miss, and the bar-pairing gait</a>
-    <a href="#motion"><b>Motion data</b>23 clips to rotate, play and download</a>
-    <a href="#swing-up"><b>Swing-up</b>Starting from rest and reaching a farther bar</a>
-    <a href="#hands"><b>Dexterous hands</b>The same bars with fingers in place of hooks</a>
-  </nav>
-</section>
+<section id="crossing">
+  <div class="head"><h2>Seven transfers, robot and simulation</h2>
+  <p>One uncut trial and one simulated run, both at real speed. The curves are shoulder torques: estimated on the robot, computed in simulation. Click a curve to jump to that moment.</p></div>
+  <div class="duo">
+    <figure data-live="trial">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/trial.jpg" src="media/trial.mp4" aria-label="Seven consecutive transfers on the robot"></video><div class="tag">Robot<b data-count>0 / 7</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the robot trial" aria-valuemin="0" aria-valuemax="15.3" aria-valuenow="0"></canvas>
+    </figure>
+    <figure data-live="simrun">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_run.jpg" src="media/sim_run.mp4" aria-label="Seven transfers in simulation"></video><div class="tag">Simulation<b data-count>0 / 7</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="14.9" aria-valuenow="0"></canvas>
+    </figure>
+  </div>
+  <p class="legend"><span style="--c:#2b62b5">Left pitch</span><span class="dash" style="--c:#8db0e0">Left roll</span><span style="--c:#c4463f">Right pitch</span><span class="dash" style="--c:#eaa29b">Right roll</span><span class="dash" style="--c:#6b7280">Limit, ±25 N·m</span></p>
 
-<section class="wide" id="hardware">
-  <h2>Hardware</h2>
-  <p class="lead">One uncut trial at real speed, seven transfers in a row. The curves are the shoulder torques estimated on the robot during this run. Click them to jump to a moment.</p>
-  <figure class="live" data-live="trial">
-    <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/trial.jpg" src="media/trial.mp4" aria-label="Seven consecutive transfers on hardware"></video>
-    <div class="readout"><span>Transfers</span><strong data-count>0 / 7</strong></div></div>
-    <canvas tabindex="0" role="slider" aria-label="Position in the trial" aria-valuemin="0" aria-valuemax="15.3" aria-valuenow="0"></canvas>
-    <figcaption class="legend"><span style="--c:#2f62ae">Left pitch</span><span class="dash" style="--c:#8db0e0">Left roll</span><span style="--c:#c0504d">Right pitch</span><span class="dash" style="--c:#eaa29b">Right roll</span><span class="dash" style="--c:#6b7280">Limit, ±25 N·m</span></figcaption>
-  </figure>
-  <h3 class="sub">A missed bar</h3>
-  <p class="lead">The third reach hits the bar and bounces off. The detector declares a miss 0.1&nbsp;s later and a re-grasp policy takes over. The curves are its two probabilities.</p>
-  <figure class="live" data-live="miss">
-    <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/miss.jpg" src="media/miss.mp4" aria-label="A missed grasp and its recovery on hardware"></video>
-    <div class="readout"><span>In control</span><strong data-policy>Forward policy</strong></div></div>
-    <canvas tabindex="0" role="slider" aria-label="Position in the trial" aria-valuemin="0" aria-valuemax="17.4" aria-valuenow="0"></canvas>
-    <figcaption class="legend"><span style="--c:#5f9a4b">Grasped</span><span style="--c:#c0504d">Missed</span><span class="dash" style="--c:#6b7280">Threshold for a miss</span><span class="area">Re-grasp policy in control</span></figcaption>
-  </figure>
-  <div class="pair wider">
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/miss_slow.jpg" src="media/miss_slow.mp4" aria-label="The miss in slow motion"></video><figcaption class="cap">The same miss at half speed (in-between frames are interpolated).</figcaption></figure>
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/trial2.jpg" src="media/trial2.mp4" aria-label="Another complete traversal on hardware"></video><figcaption class="cap">Another complete trial, real speed.</figcaption></figure>
+  <div class="head sub"><h3>When the hook misses</h3>
+  <p>On the robot, the third reach hits the bar and bounces off. The detector declares a miss 0.1&nbsp;s later and a re-grasp policy takes over. In simulation, the last reach falls short under randomized friction, delays and small pushes.</p></div>
+  <div class="duo">
+    <figure data-live="miss">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/miss.jpg" src="media/miss.mp4" aria-label="A missed grasp and its recovery on the robot"></video><div class="tag">Robot<b data-policy>Forward policy</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the robot trial" aria-valuemin="0" aria-valuemax="17.4" aria-valuenow="0"></canvas>
+    </figure>
+    <figure data-live="simmiss">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_miss.jpg" src="media/sim_miss.mp4" aria-label="A miss and its recovery in simulation"></video><div class="tag">Simulation<b data-policy>Forward policy</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="17.3" aria-valuenow="0"></canvas>
+    </figure>
+  </div>
+  <p class="legend"><span style="--c:#4c8a55">Grasped, probability</span><span style="--c:#c4463f">Missed, probability</span><span class="dash" style="--c:#6b7280">Threshold for a miss</span><span class="area">Re-grasp policy in control</span></p>
+
+  <div class="side">
+    <figure><div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_pair.jpg" src="media/sim_pair.mp4" aria-label="Bar-pairing in simulation"></video><div class="tag">Simulation</div></div></figure>
+    <div><h3>The other gait</h3><p>In bar-pairing, both hands meet on every bar before the next reach. The same rack then takes 16 transfers instead of 7.</p></div>
   </div>
 </section>
 
-<section class="wide" id="simulation">
-  <h2>Simulation</h2>
-  <p class="lead">The policy in MuJoCo, on a model of the same nine-bar rack. The left arm is blue and the right arm is red. The curves show the same four shoulder torques as the hardware trial.</p>
-  <figure class="live sim" data-live="simrun">
-    <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_run.jpg" src="media/sim_run.mp4" aria-label="Seven transfers in simulation, side view"></video>
-    <div class="readout"><span>Transfers</span><strong data-count>0 / 7</strong></div></div>
-    <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="14.9" aria-valuenow="0"></canvas>
-    <figcaption class="legend"><span style="--c:#2f62ae">Left pitch</span><span class="dash" style="--c:#8db0e0">Left roll</span><span style="--c:#c0504d">Right pitch</span><span class="dash" style="--c:#eaa29b">Right roll</span><span class="dash" style="--c:#6b7280">Limit, ±25 N·m</span></figcaption>
-  </figure>
-  <div class="pair wider">
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/sim_run_front.jpg" src="media/sim_run_front.mp4" aria-label="The same simulated run from the front"></video><figcaption class="cap"><b>The same run from the front.</b> The torso turns with every reach.</figcaption></figure>
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/sim_pair.jpg" src="media/sim_pair.mp4" aria-label="Bar-pairing in simulation"></video><figcaption class="cap"><b>Bar-pairing.</b> Both hands meet on every bar. This policy needs 16 transfers to cross the rack.</figcaption></figure>
-  </div>
-  <h3 class="sub">A miss in simulation</h3>
-  <p class="lead">This miss was not staged. Friction, delays and small pushes are randomized and the rack sways. The last reach falls short, and the re-grasp policy finishes it.</p>
-  <figure class="live sim" data-live="simmiss">
-    <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_miss.jpg" src="media/sim_miss.mp4" aria-label="A miss and its recovery in simulation"></video>
-    <div class="readout"><span>In control</span><strong data-policy>Forward policy</strong></div></div>
-    <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="17.3" aria-valuenow="0"></canvas>
-    <figcaption class="legend"><span style="--c:#5f9a4b">Grasped</span><span style="--c:#c0504d">Missed</span><span class="dash" style="--c:#6b7280">Threshold for a miss</span><span class="area">Re-grasp policy in control</span></figcaption>
-  </figure>
-</section>
-
-<section class="wide" id="motion">
-  <h2>Motion data</h2>
-  <p class="lead">Human motion captured for this project and retargeted to G1, the two reference clips used for training, and three simulated runs. Drag to rotate.</p>
+<section id="motion">
+  <div class="head"><h2>The motion it learned from</h2>
+  <p>Human motion, retargeted to G1. These two clips, one per hand, are the references the policy was trained on. Drag to rotate.</p></div>
   <div class="viewer">
-    <div class="stage"><canvas id="mv" tabindex="0" aria-label="Skeleton viewer. Drag or use the arrow keys to rotate."></canvas><p id="mv-msg" role="status">Loading motion…</p></div>
-    <div class="bar"><button type="button" id="mv-play" aria-label="Pause">Pause</button><input type="range" id="mv-seek" min="0" max="1000" value="0" aria-label="Position in the clip"><output id="mv-time">0.0 s</output></div>
-    <div class="bar"><label for="mv-clip">Clip</label><select id="mv-clip"></select><a class="dl" href="media/motion_data.zip" download>Download all clips (2.2 MB)</a></div>
+    <canvas id="mv" tabindex="0" aria-label="Reference motion on the G1 model. Drag or use the arrow keys to rotate."></canvas>
+    <p id="mv-msg" role="status">Loading motion</p>
+    <div class="clips" role="group" aria-label="Clip" id="mv-clips"></div>
+    <div class="deck">
+      <button type="button" id="mv-play" aria-label="Pause"></button>
+      <div class="track"><div class="phases" id="mv-phases"></div><input type="range" id="mv-seek" min="0" max="1000" value="0" aria-label="Position in the clip"></div>
+      <button type="button" id="mv-slow" aria-pressed="false">Half speed</button>
+    </div>
   </div>
-  <p class="cap">Blue is the left side, red the right. Bars are drawn only where their position is known: it was not recorded during capture. The captured clips have not been checked for joint speed, torque or collision. Each file holds the root pose, 29 joint angles and the frame rate.</p>
-  <h3 class="sub">What the torso twist adds</h3>
-  <p class="lead">The training reference, slowed down. With the pelvis rotation frozen the shoulder stays 61&nbsp;cm from the target bar, and a straight arm reaches 58&nbsp;cm.</p>
-  <div class="pair">
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/twist_on.jpg" src="media/twist_on.mp4" aria-label="Retargeted clip with torso twist"></video><figcaption class="cap"><b>With the twist.</b> The shoulder comes within 51 cm.</figcaption></figure>
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/twist_off.jpg" src="media/twist_off.mp4" aria-label="Retargeted clip with pelvis rotation frozen"></video><figcaption class="cap"><b>Rotation frozen.</b> The bar is out of reach.</figcaption></figure>
-  </div>
+  <div class="under"><p>Each file holds the root pose, 29 joint angles, the phase labels and the bar positions at 50 frames per second. The clips are kinematic, and the phases are annotations, not measured contact.</p><a class="dl" href="media/motion_data.zip" download>Download both clips <span>45 KB</span></a></div>
 </section>
 
-<section class="wide" id="swing-up">
-  <h2>Swing-up and a farther bar</h2>
-  <p class="lead">In the paper the robot starts with its hands on neighboring bars. Here it hangs from one bar with both hands, pumps its legs to build a swing, catches a bar farther away, and brings the other hand along.</p>
-  <h3 class="sub">First rig: two bars, 0.65 m apart</h3>
-  <div class="pair wider">
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/swing65_hw.jpg" src="media/swing65_hw.mp4" aria-label="Swing-up and catch on the two-bar rig"></video><figcaption class="cap"><b>Hardware.</b> A catch that held. Only 1 of 14 attempts did.</figcaption></figure>
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/sim_swing65.jpg" src="media/sim_swing65.mp4" aria-label="Swing-up, catch and second hand in simulation"></video><figcaption class="cap"><b>Simulation.</b> The full sequence, second hand included. It worked in 20 of 24 runs, and in 17 of 24 when repeated.</figcaption></figure>
-  </div>
-  <p class="body">On the robot the hook usually struck the bar and bounced out or slipped off. The swing itself transferred, and the catch did not. The second hand was never tried on hardware.</p>
-  <h3 class="sub">Second rig: 0.70 m, past the middle bar</h3>
-  <figure class="second flush"><video data-auto muted loop playsinline preload="none" poster="media/sim_swing70.jpg" src="media/sim_swing70.mp4" aria-label="Swing-up past the middle bar in simulation, two views"></video>
-  <figcaption class="cap">Simulation only, the same run from two views.</figcaption></figure>
-  <div class="scroll"><table>
-    <thead><tr><th>100 simulated runs with randomized physics and a swaying rack</th><th>Runs</th></tr></thead>
-    <tbody>
-      <tr><th>Never touched the middle bar</th><td>100</td></tr>
-      <tr><th>Both hands held the far bar for at least 1 s</th><td>96</td></tr>
-      <tr><th>The same, without touching the frame or itself</th><td>84</td></tr>
-      <tr><th>Both hands held for the whole final 3 s, our goal</th><td>0</td></tr>
-    </tbody>
-  </table></div>
-  <p class="body">So the reach is feasible in simulation, and holding still afterwards is not solved: the body keeps swinging, and now and then a hook comes off load.</p>
-</section>
+<div class="beyond" id="next"><h2>Beyond the paper</h2><p>Four follow-ups on the same idea. They are not part of the paper’s results, and all but one clip is simulation.</p></div>
 
-<section class="wide" id="hands">
-  <h2>Dexterous hands</h2>
-  <p class="lead">Ongoing work, simulation only. A humanoid upper body with two five-finger hands crosses the same rack. Each hand has to open, clear the bar, close around the next one and carry the body.</p>
-  <figure class="live sim" data-live="hands">
-    <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_hands.jpg" src="media/sim_hands.mp4" aria-label="Seven transfers with dexterous hands in simulation"></video>
-    <div class="readout"><span>Transfers</span><strong data-count>0 / 7</strong></div></div>
-    <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="17.5" aria-valuenow="0"></canvas>
-    <figcaption class="legend"><span style="--c:#2f62ae">Load on the left hand</span><span style="--c:#c0504d">Load on the right hand</span><span class="dash" style="--c:#6b7280">Body weight</span></figcaption>
+<section id="gaps">
+  <div class="head"><h2>Unknown gaps, and the way back</h2>
+  <p>Gaps between bars vary from 25 to 70&nbsp;cm and the policy is not told what comes next. It feels for each bar, remembers the distance, and then returns backward from memory. No motion data was used in training.</p></div>
+  <figure data-gap>
+    <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_gap.jpg" src="media/sim_gap.mp4" aria-label="The robot crosses bars with unknown gaps, then returns"></video><div class="tag">Simulation<b data-state>Out, by touch</b></div></div>
+    <canvas role="img" aria-label="Gaps the robot has measured so far, drawn under the bars"></canvas>
+    <input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the run">
   </figure>
-  <div class="split">
-    <figure><video data-auto muted loop playsinline preload="none" poster="media/sim_hands_close.jpg" src="media/sim_hands_close.mp4" aria-label="Close view of the hands"></video><figcaption class="cap">The same run, following the hands.</figcaption></figure>
+  <p class="legend"><span class="area" style="--a:#cfe3d3">Where the next bar may still be</span><span class="area" style="--a:#15181c">Measured gap, cm</span><span class="arrow">Random push, force along the rack</span></p>
+  <div class="facts">
+    <table>
+      <caption>Each row is a set of new random racks</caption>
+      <tbody>
+        <tr><th>Six out and six back</th><td>100 of 100</td></tr>
+        <tr><th>The same, with pushes of up to 400 N along the rack</th><td>317 of 320</td></tr>
+        <tr><th>Grasps recovered after a miss, in the pushed runs</th><td>167 of 167</td></tr>
+        <tr><th>Eleven out and eleven back</th><td>100 of 100</td></tr>
+        <tr><th>Returning with a fixed 47.5 cm guess instead of memory</th><td>0 of 100</td></tr>
+      </tbody>
+    </table>
+    <div class="open"><h3>Still open</h3><p>Hard pushes sometimes make the limbs hit each other, with up to 933&nbsp;N. The policy also reads hook forces and pelvis velocity, which the robot cannot measure well, so it is not ready for hardware. The run above was chosen because it contains two misses.</p></div>
+  </div>
+</section>
+
+<section id="second">
+  <div class="head"><h2>A second robot, learned from rewards alone</h2>
+  <p>Same hooks, same nine bars, a different humanoid and no motion data. One policy crosses the rack and grasps again after a miss. A learned detector decides when to change hands, from onboard signals only.</p></div>
+  <div class="duo">
+    <figure data-live="second">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_second.jpg" src="media/sim_second.mp4" aria-label="Seven transfers by a second humanoid in simulation"></video><div class="tag">Simulation<b data-count>0 / 7</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="10.7" aria-valuenow="0"></canvas>
+    </figure>
+    <figure data-live="secondmiss">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_second_miss.jpg" src="media/sim_second_miss.mp4" aria-label="A bar is moved during the reach and the robot grasps again"></video><div class="tag">Simulation, bar moved<b data-count>0 / 7</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="11.4" aria-valuenow="0"></canvas>
+    </figure>
+  </div>
+  <p class="legend"><span style="--c:#2b62b5">Load on the left hook</span><span style="--c:#c4463f">Load on the right hook</span><span class="dash" style="--c:#6b7280">Body weight</span><span class="area">Bar moved 26 cm down for 0.1 s</span></p>
+  <div class="facts">
+    <table>
+      <caption>Randomized physics, new random seeds</caption>
+      <tbody>
+        <tr><th>Full crossings</th><td>197 of 200</td></tr>
+        <tr><th>Full crossings when disturbed</th><td>271 of 320</td></tr>
+        <tr><th>Of these, runs where the hand really missed</th><td>194 of 213</td></tr>
+        <tr><th>Falls in these 520 runs</th><td>0</td></tr>
+        <tr><th>Full crossings on worn, slippery bars</th><td>158 of 200</td></tr>
+      </tbody>
+    </table>
+    <div class="open"><h3>Still open</h3><p>The body sways and twists too much from side to side, and training to calm it is under way. A heading error of only 3° lowers the success rate to 76 of 100, so this policy has not been tried on a robot.</p></div>
+  </div>
+</section>
+
+<section id="swing-up">
+  <div class="head"><h2>Starting from rest</h2>
+  <p>In the paper the robot starts with its hands on neighboring bars. Here it hangs from one bar with both hands, pumps its legs to build a swing, and catches a bar 65&nbsp;cm away.</p></div>
+  <div class="duo">
+    <figure><div class="frame tall"><video data-auto muted loop playsinline preload="none" poster="media/swing65_hw.jpg" src="media/swing65_hw.mp4" aria-label="Swing-up and catch on the robot"></video><div class="tag">Robot</div></div>
+    <figcaption>A catch that held. Only 1 of 14 attempts did: the hook usually struck the bar and bounced out or slipped off.</figcaption></figure>
+    <figure><div class="frame tall"><video data-auto muted loop playsinline preload="none" poster="media/sim_swing65.jpg" src="media/sim_swing65.mp4" aria-label="Swing-up, catch and second hand in simulation"></video><div class="tag">Simulation</div></div>
+    <figcaption>The full sequence, second hand included. It worked in 20 of 24 runs, and in 17 of 24 when repeated.</figcaption></figure>
+  </div>
+</section>
+
+<section id="hands">
+  <div class="head"><h2>Fingers instead of hooks</h2>
+  <p>A humanoid upper body with two five-finger hands crosses the same rack. Each hand has to open, clear the bar, close around the next one and carry the body.</p></div>
+  <div class="side lean">
+    <figure data-live="hands">
+      <div class="frame"><video data-auto muted loop playsinline preload="none" poster="media/sim_hands.jpg" src="media/sim_hands.mp4" aria-label="Seven transfers with dexterous hands in simulation"></video><div class="tag">Simulation<b data-count>0 / 7</b></div></div>
+      <canvas tabindex="0" role="slider" aria-label="Position in the simulated run" aria-valuemin="0" aria-valuemax="17.5" aria-valuenow="0"></canvas>
+      <p class="legend"><span style="--c:#2b62b5">Load on the left hand</span><span style="--c:#c4463f">Load on the right hand</span><span class="dash" style="--c:#6b7280">Body weight</span></p>
+    </figure>
     <div>
-      <h3>Where it stands</h3>
-      <p>The policy completed all seven transfers in 42 of 42 test runs, and in 108 of 108 with new random seeds. The results are the same when the hand surface is modeled as stiff instead of soft. One transfer takes about 2.5&nbsp;s. The typical impact of a grasp is 1.1 times body weight with soft hands and 1.3 times with stiff ones.</p>
-      <h3>What is not solved</h3>
-      <p>About 30% of the commands sit at their limit, and the first transfer slightly exceeds the motor speed limit. The load capacity and drive strength of the hands are assumptions. Nothing here has been tried on a robot.</p>
+      <table><tbody>
+        <tr><th>Seven transfers, test runs</th><td>42 of 42</td></tr>
+        <tr><th>With new random seeds</th><td>108 of 108</td></tr>
+        <tr><th>Time per transfer</th><td>about 2.5 s</td></tr>
+      </tbody></table>
+      <div class="open"><h3>Still open</h3><p>About 30% of the commands sit at their limit, and the first transfer slightly exceeds the motor speed limit. The strength of the hands is an assumption. Nothing here has been tried on a robot.</p></div>
     </div>
   </div>
 </section>
 
-<section class="wide" id="method">
-  <h2>Method in one figure</h2>
-  <figure><a href="media/method.webp" aria-label="Open the method figure at full size"><img src="media/method.webp" width="2400" height="1207" loading="lazy" alt="Method overview: demonstration and imitation, teacher-student learning, failure detection and recovery, and real-world deployment"></a>
-  <figcaption class="cap">Details, ablations and limitations are in the paper.</figcaption></figure>
+<section id="method">
+  <div class="head"><h2>Method in one figure</h2><p>Details, ablations and limitations are in the paper.</p></div>
+  <figure><a href="media/method.webp" aria-label="Open the method figure at full size"><img src="media/method.webp" width="2400" height="1207" loading="lazy" alt="Method overview: demonstration and imitation, teacher-student learning, failure detection and recovery, and real-world deployment"></a></figure>
 </section>
 
-<section class="text" id="cite">
-  <h2>BibTeX</h2>
-  <div class="bib"><button type="button" id="copy">Copy</button><pre><code>@misc{swinging_like_tarzan,
+<section id="cite">
+  <div class="head"><h2>Cite</h2><div class="bib"><button type="button" id="copy">Copy</button><pre><code>@misc{swinging_like_tarzan,
   title  = {Swinging Like Tarzan: Learning Coordinated Continuous
             Bar-Skipping Brachiation for Humanoids},
   author = {Anonymous},
   year   = {2026}
-}</code></pre></div>
+}</code></pre></div></div>
 </section>
 </main>
 <div id="code-note" role="status" hidden>The code is not public yet. The link will appear here when it is released.</div>
 <footer>Swinging Like Tarzan, anonymous project page</footer>
 <script src="media/signals.js"></script>
 <script src="media/signals_sim.js"></script>
-<script src="media/motion.js"></script>
+<script src="media/signals_new.js"></script>
+<script src="media/ghost.js"></script>
 <script src="main.js"></script>
 <script src="viewer.js"></script>
 </body>
