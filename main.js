@@ -99,12 +99,6 @@ const links = [...document.querySelectorAll('.links a')], here = new Map(links.m
 const spy = new IntersectionObserver(es => es.forEach(e => here.get(e.target).classList.toggle('on', e.isIntersecting)), { rootMargin: '-45% 0px -54% 0px' });
 here.forEach((_, s) => spy.observe(s));
 
-// The code button explains itself until there is a repository to open.
-const note = document.getElementById('code-note'); let noteTimer;
-document.querySelectorAll('.soon').forEach(b => b.addEventListener('click', () => {
-  note.hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.hidden = true; }, 4500);
-}));
-
 const copy = document.getElementById('copy');
 copy.onclick = async () => {
   const el = document.querySelector('.bib code');
