@@ -73,7 +73,7 @@ document.querySelectorAll('[data-gap]').forEach(fig => {
   const size = () => { const r = devicePixelRatio || 1; w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r; g.setTransform(r, 0, 0, r, 0, 0); draw(); };
   function draw() {
     const t = v.currentTime || 0, k = Math.min(D.t.length - 1, Math.round(t / .06)), done = t >= D.end, out = D.dir[k] > 0, s = D.i0[k] + D.dir[k];
-    const y = 14, H = h < 80 ? 26 : 30;
+    const y = 14, H = h < 50 ? 26 : 30;
     g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = `600 ${w < 600 ? 11 : 14}px Inter,Arial,sans-serif`;
     if (!done && out && s < 7 && t < D.at[s]) { g.fillStyle = '#cfe3d3'; const a = X(D.bars[s] + D.lo[k]), b = X(D.bars[s] + D.hi[k]); g.fillRect(a, y, Math.max(3, b - a), H); }
     for (let j = 0; j < 7; j++) if (t >= D.at[j]) {
@@ -82,8 +82,6 @@ document.querySelectorAll('[data-gap]').forEach(fig => {
       g.fillStyle = '#fff'; g.fillText((D.mem[j] * 100).toFixed(w < 600 ? 0 : 1), (a + b) / 2, y + H / 2 + 1);
     }
     g.fillStyle = '#8a929d'; D.bars.slice(0, 8).forEach(x => g.fillRect(X(x) - 1, 4, 2, y + H + 2));
-    const p = D.push.find(q => t >= q[0] && t < q[0] + .9);
-    if (p) { const x = X(D.bars[s]); g.fillStyle = '#b05f08'; g.textAlign = 'left'; g.fillText(p[1] + ' N push', Math.min(x, w - 90), y + H + 18); }
     state.textContent = done ? 'Back at the start' : !out ? 'Back, from memory' : D.sw[k] ? 'Missed, reaching again' : 'Out, by touch';
     state.parentNode.classList.toggle('alert', !done && out && D.sw[k] > 0);
     if (document.activeElement !== bar || !v.paused) bar.value = v.duration ? t / v.duration * 1000 : 0;
